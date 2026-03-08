@@ -1,0 +1,51 @@
+# WildGuard AI .gitignore
+
+# Environments
+venv/
+.env
+.venv
+env/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large Binaries / Media
+*.pt
+*.pth
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.png
+*.gif
+*.zip
+*.tar.gz
+
+# Generated Results & Data
+output_detected/
+Main/output_detected/
+grouped_output/
+retraining/result/
+retraining/model_archive/
+Test_Data/deer_data/
+Test_Data/videos/
+bkk/
+
+# Logs & Meta
+*.log
+*.csv
+identification_log.csv
+session_registry.csv
+tracking_evaluation.csv
+.ruff_cache/
+.devcontainer/
+.gemini/
+.streamlit/
+
+# Reserved names and OS
+nul
+.DS_Store
+Thumbs.db

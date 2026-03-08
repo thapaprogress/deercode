@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>動作マニュアルと仕様書_browser用</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1
+id="シカ個体識別システム-動作マニュアルと仕様書">シカ個体識別システム
+動作マニュアルと仕様書</h1>
+<hr />
+<h1 id="起動手順">1. 起動手順</h1>
+<h2 id="docker起動">1.1 Docker起動</h2>
+<p>古いコンテナを削除</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> rm <span class="at">-f</span> deer_experiment</span></code></pre></div>
+<p>コンテナ起動</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">-it</span> <span class="at">--gpus</span> all <span class="at">--add-host</span><span class="op">=</span>host.docker.internal:host-gateway <span class="at">-v</span> <span class="st">&quot;C:\Users\gauta\Desktop\gautam_lab:/app&quot;</span> <span class="at">-v</span> <span class="st">&quot;C:\Users\gauta\Desktop\gautam_lab\Test_Data:/Test_Data&quot;</span> <span class="at">--name</span> deer_experiment deer_reid_v1 /bin/bash</span></code></pre></div>
+<hr />
+<h2 id="vscode">1.2 VSCode</h2>
+<p>コンテナに接続</p>
+<p>接続後のディレクトリ</p>
+<pre><code>/app</code></pre>
+<hr />
+<h2 id="xampp起動">1.3 XAMPP起動</h2>
+<p>ApacheとMySQLを起動</p>
+<p>DBアクセス</p>
+<p>http://localhost/phpmyadmin/index.php?route=/database/structure&amp;db=deer_identification_db</p>
+<hr />
+<h1 id="実際の運用手順">2. 実際の運用手順</h1>
+<h2 id="動画から個体識別">2.1 動画から個体識別</h2>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> Main</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> run_pipeline.py <span class="at">--video</span> <span class="st">&quot;../Test_Data/videos/test_videos/deer11_12_test1.mp4&quot;</span> <span class="at">--load_version</span> 4 <span class="at">--dry_run</span></span></code></pre></div>
+<h3 id="オプション">オプション</h3>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">オプション</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">–video</td>
+<td style="text-align: left;">動画パス</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">–load_version</td>
+<td style="text-align: left;">過去モデル使用</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">–dry_run</td>
+<td style="text-align: left;">DB保存しない</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="再学習">2.2 再学習</h2>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> retraining</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> retrain_main_Distillation.py</span></code></pre></div>
+<hr />
+<h1 id="フォルダ構成">3. フォルダ構成</h1>
+<h2 id="ルートフォルダ">3.1 ルートフォルダ</h2>
+<pre><code>gautam_lab/</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">フォルダ</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">.devcontainer</td>
+<td style="text-align: left;">コンテナ設定</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">partCropper</td>
+<td style="text-align: left;">検出モデル</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Main</td>
+<td style="text-align: left;">メイン処理</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">retraining</td>
+<td style="text-align: left;">再学習</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Test_Data</td>
+<td style="text-align: left;">テストデータ</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="mainフォルダ">4. Mainフォルダ</h1>
+<pre><code>Main/</code></pre>
+<h2 id="atn_model">ATN_model</h2>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ファイル</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">model.py</td>
+<td style="text-align: left;">モデル読み込み</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">model_final.pth</td>
+<td style="text-align: left;">学習済モデル</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="grouped_output">grouped_output</h2>
+<p>グルーピング結果保存</p>
+<hr />
+<h2 id="trackingsystem">TrackingSystem</h2>
+<p>追跡処理</p>
+<p>ByteTrack使用</p>
+<hr />
+<h2 id="utils">Utils</h2>
+<p>ユーティリティ</p>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ファイル</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">part_cropper.py</td>
+<td style="text-align: left;">検出</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">image_augment.py</td>
+<td style="text-align: left;">水増し</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="run_pipeline.py">run_pipeline.py</h2>
+<p>全処理実行</p>
+<p>処理内容</p>
+<ul>
+<li>追跡</li>
+<li>グループ化</li>
+<li>個体識別</li>
+<li>DB登録</li>
+</ul>
+<hr />
+<h1 id="retrainingフォルダ">5. retrainingフォルダ</h1>
+<pre><code>retraining/</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">ファイル</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">model_archive</td>
+<td style="text-align: left;">モデル保存</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Config.py</td>
+<td style="text-align: left;">設定</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Database.py</td>
+<td style="text-align: left;">DB</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">evaluator.py</td>
+<td style="text-align: left;">評価</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">model.py</td>
+<td style="text-align: left;">モデル</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">retrain_main_Distillation.py</td>
+<td style="text-align: left;">再学習</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="test_dataフォルダ">6. Test_Dataフォルダ</h1>
+<pre><code>Test_Data/</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">フォルダ</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Deerdata</td>
+<td style="text-align: left;">シカ画像</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">videos</td>
+<td style="text-align: left;">動画</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">inflation_results</td>
+<td style="text-align: left;">水増し</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">unknown_deer</td>
+<td style="text-align: left;">未識別</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="videosフォルダ">7. videosフォルダ</h1>
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">フォルダ</th>
+<th style="text-align: left;">説明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">production_videos</td>
+<td style="text-align: left;">学習</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sample_videos</td>
+<td style="text-align: left;">サンプル</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">test_videos</td>
+<td style="text-align: left;">テスト</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h1 id="注意事項">8. 注意事項</h1>
+<p>Deer18以降</p>
+<p>実運用では使用しない</p>
+<p>（実験用）</p>
+<hr />
+<h1 id="作成者">作成者</h1>
+<p>Gautam Lab</p>
+</body>
+</html>
